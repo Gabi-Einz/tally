@@ -5,7 +5,6 @@ import {
   createExpense,
   deleteExpense,
   listExpensesInMonth,
-  recentExpenses,
   totalAmount,
   updateExpense,
 } from './expenses'
@@ -91,14 +90,6 @@ describe('base de datos', () => {
       'Primero',
     ])
     expect(totalAmount(november)).toBe(690000)
-  })
-
-  it('devuelve los últimos gastos por fecha y hora de carga', async () => {
-    await createExpense({ ...base, date: '2026-11-05', description: 'A' }, 1)
-    await createExpense({ ...base, date: '2026-11-08', description: 'B' }, 2)
-    await createExpense({ ...base, date: '2026-11-08', description: 'C' }, 3)
-    const recent = await recentExpenses(2)
-    expect(recent.map((e) => e.description)).toEqual(['C', 'B'])
   })
 
   it('no suma los gastos sin monto en pesos', () => {

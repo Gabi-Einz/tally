@@ -81,6 +81,7 @@ describe('semántica', () => {
 
     await user.type(screen.getByLabelText('Monto'), '3000')
     await user.click(screen.getByRole('button', { name: 'Guardar' }))
+    await user.click(await screen.findByRole('button', { name: 'Gastos' }))
     await screen.findByRole('button', { name: /arena del michi/i })
     const [saved] = await db.expenses.toArray()
     expect(saved).toMatchObject({

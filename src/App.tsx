@@ -70,7 +70,6 @@ function App() {
             onInstall={install}
             onSpeak={openVoice}
             onAdd={() => openForm()}
-            onOpen={openDetail}
           />
         )}
         {tab === 'expenses' && (

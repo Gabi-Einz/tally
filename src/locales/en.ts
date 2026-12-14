@@ -23,8 +23,6 @@ const en: typeof es = {
     manual: 'Add manually',
     voiceUnsupported:
       "This browser doesn't support voice recognition. You can add expenses manually.",
-    recent: 'Recent expenses',
-    empty: "You haven't added any expenses yet.",
   },
   expenses: {
     title: 'Expenses',

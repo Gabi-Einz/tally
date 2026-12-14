@@ -21,8 +21,9 @@ describe('App', () => {
     await user.selectOptions(screen.getByLabelText('Categoría'), 'salud')
     await user.click(screen.getByRole('button', { name: 'Guardar' }))
 
+    await user.click(await screen.findByRole('button', { name: 'Gastos' }))
     const row = await screen.findByRole('button', { name: /Farmacia/ })
-    expect(row).toHaveTextContent('Salud · hoy')
+    expect(row).toHaveTextContent('Salud')
     expect(row).toHaveTextContent('$ 2.300')
     const stored = await db.expenses.toArray()
     expect(stored).toHaveLength(1)
@@ -50,9 +51,7 @@ describe('App', () => {
     await user.click(
       within(dialog).getByRole('button', { name: 'Sí, eliminar' }),
     )
-    expect(
-      await screen.findByText('Todavía no cargaste gastos.'),
-    ).toBeInTheDocument()
+    expect(await screen.findByText(/No hay gastos en/)).toBeInTheDocument()
     expect(await db.expenses.count()).toBe(0)
   })
 

@@ -20,14 +20,14 @@ test('carga un gasto a mano, lo ve en la lista y lo elimina', async ({
   page,
 }) => {
   await addExpense(page, '2.300', 'Farmacia')
-
-  const row = page.getByRole('button', { name: /Farmacia/ })
-  await expect(row).toContainText('Salud · hoy')
-  await expect(row).toContainText('$ 2.300')
+  await expect(page.getByRole('button', { name: /Farmacia/ })).toHaveCount(0)
 
   await page.getByRole('button', { name: 'Gastos' }).click()
   await expect(page.getByRole('heading', { name: /^Hoy ·/ })).toBeVisible()
-  await page.getByRole('button', { name: /Farmacia/ }).click()
+  const row = page.getByRole('button', { name: /Farmacia/ })
+  await expect(row).toContainText('Salud')
+  await expect(row).toContainText('$ 2.300')
+  await row.click()
   await expect(page.getByText('Carga manual')).toBeVisible()
   await expect(page.getByText('USD pendiente').first()).toBeVisible()
 
@@ -39,6 +39,7 @@ test('carga un gasto a mano, lo ve en la lista y lo elimina', async ({
 test('el gasto queda guardado al recargar la página', async ({ page }) => {
   await addExpense(page, '5000', 'SUBE')
   await page.reload()
+  await page.getByRole('button', { name: 'Gastos' }).click()
   await expect(page.getByRole('button', { name: /SUBE/ })).toContainText(
     'Transporte',
   )

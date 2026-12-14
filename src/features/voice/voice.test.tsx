@@ -73,6 +73,7 @@ describe('registro por voz', () => {
 
     await user.click(screen.getByRole('button', { name: 'Guardar' }))
 
+    await user.click(await screen.findByRole('button', { name: 'Gastos' }))
     await screen.findByRole('button', { name: /SUBE/ })
     const [saved] = await db.expenses.toArray()
     expect(saved).toMatchObject({

@@ -63,6 +63,7 @@ describe('categorización en el formulario', () => {
     const user = userEvent.setup()
     render(<App />)
     await addExpense(user, 'Kiosco')
+    await user.click(await screen.findByRole('button', { name: 'Gastos' }))
     await user.click(await screen.findByRole('button', { name: /Kiosco/ }))
     await user.click(await screen.findByRole('button', { name: 'Editar' }))
     await screen.findByRole('option', { name: 'Supermercado' })

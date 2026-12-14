@@ -21,8 +21,6 @@ const es = {
     manual: 'Cargar a mano',
     voiceUnsupported:
       'Este navegador no tiene reconocimiento de voz. Podés cargar los gastos a mano.',
-    recent: 'Últimos gastos',
-    empty: 'Todavía no cargaste gastos.',
   },
   expenses: {
     title: 'Gastos',

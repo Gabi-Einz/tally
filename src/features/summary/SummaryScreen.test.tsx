@@ -146,6 +146,7 @@ describe('Resumen en dólares', () => {
     })
     const user = userEvent.setup()
     render(<App />)
+    await user.click(await screen.findByRole('button', { name: 'Gastos' }))
     await user.click(await screen.findByRole('button', { name: /Farmacia/ }))
 
     expect(

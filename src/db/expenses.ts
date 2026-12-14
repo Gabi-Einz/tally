@@ -127,14 +127,6 @@ export async function listExpensesInMonth(month: string): Promise<Expense[]> {
   return list.sort(byNewest)
 }
 
-export async function recentExpenses(limit: number): Promise<Expense[]> {
-  return db.expenses
-    .orderBy('[date+createdAt]')
-    .reverse()
-    .limit(limit)
-    .toArray()
-}
-
 export function totalAmount(expenses: Expense[]): number {
   return expenses.reduce((sum, e) => sum + (e.amount ?? 0), 0)
 }
