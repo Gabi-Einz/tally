@@ -71,6 +71,18 @@ const ERROR_CODES: Record<string, VoiceErrorCode> = {
   'audio-capture': 'not-allowed',
 }
 
+// Con continuous, Chrome no corta en cada pausa: cortamos nosotros
+export const SILENCE_STOP_MS = 3000
+export const MAX_LISTEN_MS = 30000
+
+// Android a veces repite en cada resultado lo ya dicho: no lo duplicamos
+function joinTranscript(previous: string, next: string): string {
+  const text = next.trim()
+  if (!previous || !text) return previous || text
+  if (text.toLowerCase().startsWith(previous.toLowerCase())) return text
+  return `${previous} ${text}`
+}
+
 export function startWebSpeech(
   lang: string,
   onInterim: (text: string) => void,
@@ -94,11 +106,13 @@ export function startWebSpeech(
   const recognition = new Ctor()
   recognition.lang = lang
   recognition.interimResults = true
-  recognition.continuous = false
+  recognition.continuous = true
   recognition.maxAlternatives = 1
 
   let finalText = ''
   let failure: VoiceError | null = null
+  let silenceTimer: ReturnType<typeof setTimeout> | undefined
+  const maxTimer = setTimeout(() => recognition.stop(), MAX_LISTEN_MS)
 
   const result = new Promise<string>((resolve, reject) => {
     recognition.onresult = (event) => {
@@ -106,15 +120,19 @@ export function startWebSpeech(
       finalText = ''
       for (let i = 0; i < event.results.length; i++) {
         const r = event.results[i]
-        if (r.isFinal) finalText += r[0].transcript
+        if (r.isFinal) finalText = joinTranscript(finalText, r[0].transcript)
         else interim += r[0].transcript
       }
-      onInterim(`${finalText}${interim}`.trim())
+      onInterim(joinTranscript(finalText, interim))
+      clearTimeout(silenceTimer)
+      silenceTimer = setTimeout(() => recognition.stop(), SILENCE_STOP_MS)
     }
     recognition.onerror = (event) => {
       failure = new VoiceError(ERROR_CODES[event.error] ?? 'unknown')
     }
     recognition.onend = () => {
+      clearTimeout(silenceTimer)
+      clearTimeout(maxTimer)
       const text = finalText.trim()
       if (failure) reject(failure)
       else if (text) resolve(text)

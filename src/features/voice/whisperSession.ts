@@ -9,7 +9,7 @@ import {
 import { transcribe } from './whisperClient'
 import { VoiceError, type VoiceSession } from './webSpeech'
 
-const MAX_RECORDING_MS = 15000
+const MAX_RECORDING_MS = 30000
 
 export type WhisperPhase = 'recording' | 'transcribing'
 
